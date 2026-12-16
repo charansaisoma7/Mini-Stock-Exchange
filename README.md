@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/YOUR_GITHUB_USER/mini-stock-exchange/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/YOUR_GITHUB_USER/mini-stock-exchange/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/charansaisoma7/Mini-Stock-Exchange/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/charansaisoma7/Mini-Stock-Exchange/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.11" src="https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white">
   <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black">
@@ -320,9 +320,7 @@ Measured on an Intel Core i7-1255U laptop, Windows 11, CPython 3.11.18, PostgreS
 
 ## Deploy to Render
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/YOUR_GITHUB_USER/mini-stock-exchange)
-
-Replace `YOUR_GITHUB_USER` in the button link with your repository URL.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/charansaisoma7/Mini-Stock-Exchange)
 
 1. Push this repository to GitHub (public or private).
 2. Open the [Render dashboard](https://dashboard.render.com) → **New** → **Blueprint**.
