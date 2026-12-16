@@ -11,15 +11,15 @@
   <img alt="Python 3.11" src="https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white">
   <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16%20%7C%2018-4169E1?logo=postgresql&logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-multi--stage-2496ED?logo=docker&logoColor=white">
-  <img alt="Render" src="https://img.shields.io/badge/deploy-Render-46E3B7?logo=render&logoColor=black">
+  <a href="https://mini-stock-exchange-wv8y.onrender.com"><img alt="Live demo on Render" src="https://img.shields.io/badge/live%20demo-Render-46E3B7?logo=render&logoColor=black"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
 **Mini Stock Exchange is a small but complete stock exchange: a price-time priority matching engine with a live order book, trade tape, simulated traders, PostgreSQL trade history and real benchmarks, deployable to Render's free tier in one click.**
 
-> **Live demo:** `https://YOUR-SERVICE.onrender.com` (replace after your first deploy). The free instance sleeps when idle, so the first visit can take up to a minute.
+> **Live demo:** [mini-stock-exchange-wv8y.onrender.com](https://mini-stock-exchange-wv8y.onrender.com). It runs on Render's free tier, which sleeps when idle, so the first visit can take up to a minute; the order book then starts fresh while trade history is reloaded from PostgreSQL.
 >
 > **Simulation only.** No real money, securities or market data. Educational project; not investment advice.
 
