@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="mt md">
+  <title id="mt">Worked matching example</title>
+  <desc id="md">An incoming BUY limit order for 8 at $100.20 eats through three resting asks: 3 at $100.10 (oldest), 2 at $100.10, then 3 of 5 at $100.20. Every trade prints at the resting order's price.</desc>
+  <defs>
+    <style>
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+      .s { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+  <!-- One 14 s loop. Every animation shares dur=14s so they stay in sync.
+       Timeline: 0-1.5 order arrives | 2.0 fill #1 | 4.5 fill #2 | 7.0 partial fill #3 | 9.5-13.5 result | reset -->
+  <rect width="960" height="440" rx="18" fill="#0b0e14"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="18" fill="none" stroke="#222a3b"/>
+  <text x="32" y="44" class="s" fill="#e6e9f2" font-size="22" font-weight="700">How an incoming order eats through the book</text>
+  <text x="32" y="70" class="s" fill="#8b93a7" font-size="14">Best price first · oldest first at the same price · trades print at the RESTING price · partial fills keep priority</text>
+
+  <!-- Incoming order card -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="-260 0;0 0;0 0;0 0" keyTimes="0;0.1;0.95;1" dur="14s" repeatCount="indefinite"/>
+    <rect x="32" y="110" width="236" height="150" rx="14" fill="#0f2a1a" stroke="#22c55e"/>
+    <text x="52" y="140" class="s" fill="#86efac" font-size="13" letter-spacing="1.5">INCOMING ORDER</text>
+    <text x="52" y="172" class="m" fill="#e6e9f2" font-size="20" font-weight="700">BUY LIMIT</text>
+    <text x="52" y="200" class="m" fill="#c5cad6" font-size="16">limit $100.20</text>
+    <text x="52" y="238" class="s" fill="#8b93a7" font-size="14">remaining</text>
+    <g class="m" font-size="26" font-weight="700" fill="#22c55e">
+      <text x="140" y="240">8<animate attributeName="opacity" values="1;0;0;0;1" keyTimes="0;0.143;0.321;0.5;1" calcMode="discrete" dur="14s" repeatCount="indefinite"/></text>
+      <text x="140" y="240" opacity="0">5<animate attributeName="opacity" values="0;1;0;0;0" keyTimes="0;0.143;0.321;0.5;1" calcMode="discrete" dur="14s" repeatCount="indefinite"/></text>
+      <text x="140" y="240" opacity="0">3<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.143;0.321;0.5;1" calcMode="discrete" dur="14s" repeatCount="indefinite"/></text>
+      <text x="140" y="240" opacity="0" font-size="19">0 ✓ filled<animate attributeName="opacity" values="0;0;0;1;0" keyTimes="0;0.143;0.321;0.5;0.97" calcMode="discrete" dur="14s" repeatCount="indefinite"/></text>
+    </g>
+  </g>
+
+  <!-- arrow -->
+  <path d="M282 185 L318 185" stroke="#5b8cff" stroke-width="3" stroke-linecap="round" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.1;0.12;0.6;0.65" dur="14s" repeatCount="indefinite"/>
+  </path>
+  <path d="M312 178 L320 185 L312 192" fill="none" stroke="#5b8cff" stroke-width="3" stroke-linecap="round" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.1;0.12;0.6;0.65" dur="14s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Ask side of the book in priority order -->
+  <rect x="332" y="100" width="300" height="270" rx="14" fill="#131825" stroke="#222a3b"/>
+  <text x="352" y="128" class="s" fill="#c5cad6" font-size="13" letter-spacing="1.5">ASKS (PRIORITY ORDER)</text>
+  <g class="m" font-size="14" fill="#8b93a7">
+    <text x="352" y="156">#</text><text x="392" y="156">price</text><text x="476" y="156">qty</text><text x="526" y="156">arrived</text>
+  </g>
+
+  <!-- row #1 -->
+  <g>
+    <rect x="344" y="166" width="276" height="40" rx="8" fill="#ef4444" fill-opacity="0.12">
+      <animate attributeName="fill-opacity" values="0.12;0.12;0.5;0.04;0.04;0.12" keyTimes="0;0.13;0.15;0.2;0.97;1" dur="14s" repeatCount="indefinite"/>
+    </rect>
+    <g class="m" font-size="17">
+      <animate attributeName="opacity" values="1;1;0.3;0.3;1" keyTimes="0;0.16;0.2;0.97;1" dur="14s" repeatCount="indefinite"/>
+      <text x="352" y="192" fill="#c5cad6">1</text><text x="392" y="192" fill="#ef4444">100.10</text><text x="476" y="192" fill="#e6e9f2">3</text><text x="526" y="192" fill="#8b93a7">09:00:01</text>
+    </g>
+    <line x1="352" y1="186" x2="612" y2="186" stroke="#8b93a7" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.18;0.2;0.97;1" dur="14s" repeatCount="indefinite"/>
+    </line>
+  </g>
+  <!-- row #2 -->
+  <g>
+    <rect x="344" y="214" width="276" height="40" rx="8" fill="#ef4444" fill-opacity="0.12">
+      <animate attributeName="fill-opacity" values="0.12;0.12;0.5;0.04;0.04;0.12" keyTimes="0;0.31;0.33;0.38;0.97;1" dur="14s" repeatCount="indefinite"/>
+    </rect>
+    <g class="m" font-size="17">
+      <animate attributeName="opacity" values="1;1;0.3;0.3;1" keyTimes="0;0.34;0.38;0.97;1" dur="14s" repeatCount="indefinite"/>
+      <text x="352" y="240" fill="#c5cad6">2</text><text x="392" y="240" fill="#ef4444">100.10</text><text x="476" y="240" fill="#e6e9f2">2</text><text x="526" y="240" fill="#8b93a7">09:00:04</text>
+    </g>
+    <line x1="352" y1="234" x2="612" y2="234" stroke="#8b93a7" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.36;0.38;0.97;1" dur="14s" repeatCount="indefinite"/>
+    </line>
+  </g>
+  <!-- row #3 (partially filled, stays) -->
+  <g>
+    <rect x="344" y="262" width="276" height="40" rx="8" fill="#ef4444" fill-opacity="0.12">
+      <animate attributeName="fill-opacity" values="0.12;0.12;0.5;0.2;0.2;0.12" keyTimes="0;0.49;0.51;0.56;0.97;1" dur="14s" repeatCount="indefinite"/>
+    </rect>
+    <g class="m" font-size="17">
+      <text x="352" y="288" fill="#c5cad6">3</text><text x="392" y="288" fill="#ef4444">100.20</text><text x="526" y="288" fill="#8b93a7">09:00:02</text>
+      <text x="476" y="288" fill="#e6e9f2">5<animate attributeName="opacity" values="1;0;1" keyTimes="0;0.52;0.97" calcMode="discrete" dur="14s" repeatCount="indefinite"/></text>
+      <text x="476" y="288" fill="#fbbf24" opacity="0">2<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.52;0.97" calcMode="discrete" dur="14s" repeatCount="indefinite"/></text>
+    </g>
+  </g>
+  <text x="352" y="330" class="s" fill="#8b93a7" font-size="13">#3 arrived before #2 but has a worse price,</text>
+  <text x="352" y="348" class="s" fill="#8b93a7" font-size="13">so price priority puts it last.</text>
+
+  <!-- Trades column -->
+  <rect x="656" y="100" width="272" height="270" rx="14" fill="#131825" stroke="#222a3b"/>
+  <text x="676" y="128" class="s" fill="#c5cad6" font-size="13" letter-spacing="1.5">TRADES</text>
+  <g class="m" font-size="16">
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.15;0.17;0.97;1" dur="14s" repeatCount="indefinite"/>
+      <rect x="668" y="148" width="248" height="36" rx="8" fill="#22c55e" fill-opacity="0.12"/>
+      <text x="680" y="172" fill="#22c55e">3 @ $100.10</text><text x="904" y="172" fill="#8b93a7" text-anchor="end">vs #1</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.33;0.35;0.97;1" dur="14s" repeatCount="indefinite"/>
+      <rect x="668" y="192" width="248" height="36" rx="8" fill="#22c55e" fill-opacity="0.12"/>
+      <text x="680" y="216" fill="#22c55e">2 @ $100.10</text><text x="904" y="216" fill="#8b93a7" text-anchor="end">vs #2</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.51;0.53;0.97;1" dur="14s" repeatCount="indefinite"/>
+      <rect x="668" y="236" width="248" height="36" rx="8" fill="#22c55e" fill-opacity="0.12"/>
+      <text x="680" y="260" fill="#22c55e">3 @ $100.20</text><text x="904" y="260" fill="#8b93a7" text-anchor="end">vs #3</text>
+    </g>
+  </g>
+  <g class="s" font-size="13" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.66;0.69;0.97;1" dur="14s" repeatCount="indefinite"/>
+    <text x="676" y="302" fill="#e6e9f2">Avg price $100.1375, never above</text>
+    <text x="676" y="320" fill="#e6e9f2">the $100.20 limit.</text>
+    <text x="676" y="346" fill="#fbbf24">#3 keeps 2 @ $100.20 and its</text>
+    <text x="676" y="364" fill="#fbbf24">original time priority.</text>
+  </g>
+
+  <text x="32" y="410" class="s" fill="#8b93a7" font-size="13">Market orders follow the same path but have no limit; whatever cannot fill is dropped, never stored.</text>
+</svg>

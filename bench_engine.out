@@ -1,0 +1,16 @@
+## Engine benchmark (1,000,000 operations, seed 42)
+
+- Python 3.11.18 (CPython), Windows 10, AMD64
+- Processor: Intel64 Family 6 Model 154 Stepping 4, GenuineIntel
+- Mix: 699,755 limit, 149,914 market, 150,331 cancel (87,296 cancels hit already-finished orders)
+
+| Metric | Value |
+|---|---|
+| Throughput (operations/sec) | 73,813 |
+| Trades produced | 736,826 |
+| Trades/sec | 54,387 |
+| Wall time | 13.55 s |
+| Latency p50 | 11.30 us |
+| Latency p99 | 44.20 us |
+| Latency p99.9 | 159.70 us |
+| Latency max | 223970 us |

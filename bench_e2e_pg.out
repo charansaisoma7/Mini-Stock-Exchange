@@ -1,0 +1,14 @@
+## End-to-end benchmark (5,000 orders over HTTP, concurrency 16, 5 WebSocket clients, PostgreSQL (batched writes))
+
+- Python 3.11.18, Windows 10, AMD64; client and server on the same machine over loopback
+
+| Metric | Value |
+|---|---|
+| HTTP orders/sec | 729 |
+| HTTP latency p50 | 19.21 ms |
+| HTTP latency p99 | 52.76 ms |
+| Trades produced | 2,543 |
+| WS messages per client (coalesced) | 145 |
+| WS trades received per client | 2,543 / 2,543 |
+| Trades persisted to Postgres | 2,543 / 2,543 |
+| Extra time until WS + DB caught up | 411 ms |

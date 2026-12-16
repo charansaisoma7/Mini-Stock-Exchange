@@ -1,0 +1,42 @@
+# Render Blueprint: one Docker web service + one free PostgreSQL database.
+# Checked against https://render.com/docs/blueprint-spec on 2026-12-16.
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo -> Apply.
+
+services:
+  - type: web
+    name: mini-stock-exchange
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit        # current replacement for the deprecated `autoDeploy: true`
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mini-stock-exchange-db
+          property: connectionString   # internal (private network) URL
+      - key: SIM_AUTOSTART
+        value: "true"
+      - key: SIM_ORDERS_PER_SEC
+        value: "8"
+      - key: SIM_MAX_OPEN_ORDERS
+        value: "300"
+      - key: DB_BATCH_SIZE
+        value: "200"
+      - key: DB_FLUSH_INTERVAL_MS
+        value: "500"
+      - key: DB_QUEUE_MAX
+        value: "50000"
+      - key: RATE_LIMIT_PER_SEC
+        value: "5"
+      - key: RATE_LIMIT_BURST
+        value: "20"
+      - key: LOG_JSON
+        value: "true"
+
+databases:
+  - name: mini-stock-exchange-db
+    plan: free
+    databaseName: exchange
+    user: exchange
